@@ -140,7 +140,8 @@ kubectl get rabbitmqcluster -n rabbitmq-system
 ```
 
 ---
-> **[CAPTURA: kubectl get rabbitmqcluster -n rabbitmq-system mostrando ALLREPLICASREADY=True]**
+<img width="623" height="74" alt="image" src="https://github.com/user-attachments/assets/0507f45f-2601-4291-9f1c-ca25312e15a2" />
+
 ---
 
 ### 4. Construir y desplegar las apps Go
@@ -165,7 +166,8 @@ kubectl get pods -n rabbitmq-system
 ```
 
 ---
-> **[CAPTURA: kubectl get pods -n rabbitmq-system con todos en Running]**
+<img width="627" height="141" alt="image" src="https://github.com/user-attachments/assets/d7065477-a654-43c4-9fab-763d5d2fb413" />
+
 ---
 
 ```bash
@@ -182,13 +184,16 @@ kubectl port-forward service/rabbitmq-taller -n rabbitmq-system 15672:15672
 Abrir `http://localhost:15672`
 
 ---
-> **[CAPTURA: UI de RabbitMQ con la cola "ordenes" activa]**
+<img width="1837" height="897" alt="image" src="https://github.com/user-attachments/assets/8716fae0-b987-44f2-8646-1c3fb299aebc" />
+
 ---
 
 ---
-> **[CAPTURA: logs del producer enviando órdenes]**
+<img width="824" height="464" alt="image" src="https://github.com/user-attachments/assets/6e11c576-06b2-4ed6-ab24-adbae9e65b58" />
 
-> **[CAPTURA: logs del consumer procesando órdenes]**
+
+<img width="839" height="504" alt="image" src="https://github.com/user-attachments/assets/9eb4b9a5-5ee9-4398-b65c-071e05e2dedc" />
+
 ---
 
 ---
@@ -206,9 +211,11 @@ kubectl scale deployment consumer -n rabbitmq-system --replicas=1
 El producer continuó enviando sin interrupciones. Los mensajes se acumularon en la cola y al restaurar el consumer el backlog fue drenado completamente.
 
 ---
-> **[CAPTURA: cola "ordenes" con mensajes acumulándose (Ready subiendo)]**
+<img width="1805" height="545" alt="image" src="https://github.com/user-attachments/assets/0bf1a0bb-e650-4cf8-8734-e8b8c5196bdd" />
 
-> **[CAPTURA: cola "ordenes" drenándose (Ready bajando a 0)]**
+
+         <img width="1669" height="694" alt="image" src="https://github.com/user-attachments/assets/87548a72-8e3a-4b7e-80ca-4a5496fd2256" />
+
 ---
 
 **Conclusión:** El broker desacopla completamente al producer del consumer. La caída de uno no afecta al otro.
@@ -225,7 +232,8 @@ kubectl get pods -n rabbitmq-system --watch
 El operador recreó `server-0` en **~52 segundos** pasando por `Terminating → Init:0/1 → Running`. El consumer entró en `CrashLoopBackOff` al perder la conexión AMQP y se recuperó solo una vez que el nodo volvió a estar disponible.
 
 ---
-> **[CAPTURA: kubectl get pods --watch mostrando la secuencia completa de recuperación]**
+<img width="722" height="537" alt="image" src="https://github.com/user-attachments/assets/644269d3-6786-4f31-9b9d-e799dcc8e767" />
+
 ---
 
 **Conclusión:** Dos mecanismos de auto-recuperación en acción simultánea: el operador gestiona RabbitMQ, Kubernetes gestiona las apps.
@@ -243,9 +251,4 @@ El operador recreó `server-0` en **~52 segundos** pasando por `Terminating → 
 
 ---
 
-## Destruir la infraestructura
 
-```bash
-cd terraform
-terraform destroy
-```
